@@ -53,5 +53,5 @@ jobs:
           context: .
           file: ./${{ matrix.dockerfile }}
           push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ env.IMAGE }}:${{ matrix.tag }}
+          tags: docker.io/${{ env.IMAGE }}:${{ matrix.tag }}
           labels: org.opencontainers.image.revision=${{ github.sha }}
