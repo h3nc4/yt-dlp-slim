@@ -20,11 +20,11 @@ ARG YT_DLP_VERSION="2026.12.06"
 
 ################################################################################
 # Deno builder stage
-FROM denoland/deno:bin-2.6.6@sha256:9f18d20207f2699595ea26d14e0b7e123cd0cd01100a577bc11f8ca5906c2d81 AS deno-builder
+FROM docker.io/denoland/deno:bin-2.6.6@sha256:9f18d20207f2699595ea26d14e0b7e123cd0cd01100a577bc11f8ca5906c2d81 AS deno-builder
 
 ################################################################################
 # FFmpeg builder stage
-FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS ffmpeg-builder
+FROM docker.io/library/debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS ffmpeg-builder
 RUN apt-get update && \
   apt-get install -y --no-install-recommends ffmpeg
 RUN mkdir -p /rootfs/bin && \
@@ -39,7 +39,7 @@ RUN mkdir -p /rootfs/bin && \
 
 ################################################################################
 # YT-DLP builder stage
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS yt-dlp-builder
+FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS yt-dlp-builder
 ARG YT_DLP_VERSION
 
 RUN mkdir -p /rootfs/target /rootfs/tmp /rootfs/bin

@@ -21,7 +21,7 @@ ARG ALPINE_VERSION="3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4e
 
 ################################################################################
 # YT-DLP builder stage
-FROM alpine:${ALPINE_VERSION} AS yt-dlp-builder
+FROM docker.io/library/alpine:${ALPINE_VERSION} AS yt-dlp-builder
 ARG YT_DLP_VERSION
 
 ADD "https://github.com/yt-dlp/yt-dlp/releases/download/${YT_DLP_VERSION}/yt-dlp_musllinux" /yt-dlp_musllinux
@@ -39,7 +39,7 @@ RUN mv /yt-dlp_musllinux /yt-dlp && \
 
 ################################################################################
 # Assemble runtime image
-FROM alpine:${ALPINE_VERSION} AS assemble
+FROM docker.io/library/alpine:${ALPINE_VERSION} AS assemble
 
 RUN apk add --no-cache ffmpeg quickjs
 
