@@ -14,14 +14,14 @@ Both tags end on `FROM scratch`, so neither holds a shell or a package manager. 
 ## Usage
 
 ```bash
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/target" h3nc4/yt-dlp-slim [OPTIONS] URL [URL...]
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/target" docker.io/h3nc4/yt-dlp-slim [OPTIONS] URL [URL...]
 ```
 
 Shell function for convenience:
 
 ```bash
 yt-dlp() {
-  docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/target" h3nc4/yt-dlp-slim "$@"
+  docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/target" docker.io/h3nc4/yt-dlp-slim "$@"
 }
 ```
 
@@ -30,7 +30,7 @@ A wrapper script on `PATH` is what [mpv](https://mpv.io/) picks up, since mpv lo
 ```bash
 doas tee /usr/local/bin/yt-dlp << 'EOF' >/dev/null
 #!/bin/sh
-exec docker run --rm -u "$(id -u):$(id -g)" -v "${PWD}:/target" h3nc4/yt-dlp-slim "$@"
+exec docker run --rm -u "$(id -u):$(id -g)" -v "${PWD}:/target" docker.io/h3nc4/yt-dlp-slim "$@"
 EOF
 doas chmod +x /usr/local/bin/yt-dlp
 ```
@@ -40,7 +40,7 @@ That name shadows a yt-dlp installed from a package. Pick another one to keep bo
 The `alpine` tag takes the same arguments:
 
 ```bash
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/target" h3nc4/yt-dlp-slim:alpine [OPTIONS] URL [URL...]
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/target" docker.io/h3nc4/yt-dlp-slim:alpine [OPTIONS] URL [URL...]
 ```
 
 ## Passing browser cookies
@@ -57,7 +57,7 @@ Mount the file at `/cookies.txt` and the container picks it up without a flag:
 docker run --rm -u "$(id -u):$(id -g)" \
   -v "$PWD:/target" \
   -v "$PWD/cookies.txt:/cookies.txt:ro" \
-  h3nc4/yt-dlp-slim URL
+  docker.io/h3nc4/yt-dlp-slim URL
 ```
 
 ## Downloading through tor
@@ -66,7 +66,7 @@ A tor daemon binds its SocksPort to loopback, and a container with a namespace o
 
 ```bash
 docker run --rm --network host -u "$(id -u):$(id -g)" -v "$PWD:/target" \
-  h3nc4/yt-dlp-slim --proxy socks5h://127.0.0.1:9050 URL
+  docker.io/h3nc4/yt-dlp-slim --proxy socks5h://127.0.0.1:9050 URL
 ```
 
 The `h` in `socks5h` sends each lookup through the circuit. Plain `socks5` resolves the hostname locally first, which hands every domain visited to whatever resolver the host is configured with.
